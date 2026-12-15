@@ -2865,10 +2865,11 @@ function logLink68(){
  if(!ready60("gt"))return '<div class="rm">'+fmStatus62()+'</div>';
  return '<div class="nav62">'+ref62("@fm","查閱工頭日誌")+'<span>'+(S.byStub67?'會客聯只記出門。回來的時候，工頭另有一筆。':'林區管理處已回函。看過原頁再決定要不要附上。')+'</span></div>'
 }
+function canSeal74(){return S.day>=5&&S.form.date&&S.form.killer&&causeOpts().some(x=>x[0]===S.form.cause)}
 function status62(){
  if(S.day<2)return "";
  const chk=proof62()?"已註明十七日供述出入":S.day===5?"十七日供述還沒核對":"";
- return '<aside class="ref62">'+ref62('pair62','卷證核對夾')+askButton65()+(soundReady63()?ref62('sound62',S.voice58?'〇四七　已核':'核對〇四七'):'')+'<span>'+(S.cite62?'七冊同文，未見逐人筆錄':'沿用舊卷摘記「七人所載一致」')+(chk?'<br>'+chk:'')+'</span></aside>'
+ return '<aside class="ref62">'+ref62('pair62','卷證核對夾')+askButton65()+(soundReady63()&&(S.voice58||!canSeal74())?ref62('sound62',S.voice58?'〇四七　已核':'核對〇四七'):'')+'<span>'+(S.cite62?'七冊同文，未見逐人筆錄':'沿用舊卷摘記「七人所載一致」')+(chk?'<br>'+chk:'')+'</span></aside>'
 }
 function links62(p){
  p.querySelectorAll('[data-go62]').forEach(b=>b.onclick=()=>{
@@ -2899,7 +2900,7 @@ function doc62(){
  if(v.hj)push("h","邱家戶籍謄本","長子　邱正雄　1966 年<br>次子　邱正義　1969 年");
  if(v.fm){push("r","工頭日誌　17:30 許","邱返寮，一人。未用晚飯。");push("f","工頭日誌　16:20 許","木工邱阿土之長子跑來寮，哭，說不出話。")}
  const next=[!v.zxs?(!ready3_64()?"先查家訪、升學、上行車、報話簿或修繕來電。分局稍後會送來筆錄。":"信箱裡有刑事組的到案說明。"):"",S.day>=4&&!v.hj?"上方可調閱戶籍謄本。":"",S.root67?"":v.shift60&&S.day<5?"庫房簿裡還夾著會客聯。先查當天借走的東西和同行的人。":S.day<5?"可先圈頁，十二月十二日補齊再核。":"",S.root67?"":fmStatus62()].filter(Boolean).join(" ");
- work=part("route","十七日　校門以外","張要三樣。本人怎麼說，門房或工頭怎麼記，還有能認出那孩子的一頁。"+(!proof62()&&next?'<small>'+next+'</small>':''),proof62(),'<div class="ink62">正雄說天黑前沒離開學校。'+(S.byStub67?'十七日四點二十四分，邱阿土帶「長男」出了工寮。會客牌是陳火土收的。':'工頭記下來找木工的是「長子」。')+'戶籍謄本裡，長子是正雄。<br>要再問他，從工寮回學校時，跟誰一起走？</div>'+(!S.byStub67&&S.check60&&S.check60<5?'<small>第'+S.check60+'天圈的「一男童」沒寫名字。這次有了工頭記的稱謂。</small>':''));
+ work=part("route","十七日　校門以外","張要三樣。本人怎麼說，門房或工頭怎麼記，還有能認出那孩子的一頁。"+(!proof62()&&next?'<small>'+next+'</small>':''),proof62(),'<div class="ink62">正雄說天黑前沒離開學校。'+(S.byStub67?'十七日四點二十四分，邱阿土帶「長男」出了工寮。會客牌是陳火土收的。':'工頭記下來找木工的是「長子」。')+'戶籍謄本裡，長子是正雄。<br>要再問他，從工寮回學校時，跟誰一起走？</div>'+(S.day===5?'<div class="nav62">'+ref62("form","回函稿")+(soundReady63()&&!S.voice58?ref62("sound62","核對〇四七"):"")+'</div>':"")+(!S.byStub67&&S.check60&&S.check60<5?'<small>第'+S.check60+'天圈的「一男童」沒寫名字。這次有了工頭記的稱謂。</small>':''));
  }
  push("a","點名簿　11 / 17",TH("許春梅、許春田，家長留家幫忙採茶。"));
  push("b","訪查紀錄　11 / 22","四、"+CASE_LINE+"<br>六、由代課教員在班上代詢，未分別製作筆錄。");
@@ -2911,7 +2912,7 @@ function doc62(){
  const label= S.cite62?'<s>七人所載一致</s>　七冊同文，未見逐人筆錄':'七人所載一致';
  const source=part("cite","十八日　訪查第四點","第四點那句是從哪裡抄來的？原件放上面，轉述的放下面。",S.source62,read+'<p>函稿摘記　'+label+'</p><button type="button" class="tab62" data-edit62>'+(S.cite62?'還原舊卷原句':'劃掉原句，註明來源')+'</button>');
  const more=S.day>=5&&v.fm&&(v.bl||proof62())?dadHTML():"";
- const sound=soundReady63()?'<div id="sound62">'+voiceDesk58(true)+'</div>':"";
+ const sound=soundReady63()?'<div id="sound62">'+voiceDesk58(true)+(S.day===5?'<div class="nav62">'+ref62("form","回函稿")+'</div>':"")+'</div>':"";
  const extra=primary64()?'<section id="compare57">'+compare57(S.compare57||0,true)+'</section>':'';
  const fax=fax63();
  return top+brief64()+diaryResume71()+(S.day===5?work+(S.root67||proof62()?logLink68():"")+sound+source:fax+sound+source+work)+more+extra+(S.day===5&&fax?'<details class="faxArchive63"><summary>十二月'+(S.fax63===3?'十':'十一')+'日　傳真存根與回覆</summary>'+fax+'</details>':'')+'<div class="nav62">'+ref62("form","回函稿")+'</div>'
@@ -2936,10 +2937,122 @@ function bind62(p){
  if(src&&set.join("")!=="db"){out.textContent=set.join("")==="bd"?"順序反了。先圈早幾天寫的那一頁。":at("c")?"兩張紙都寫了「老帀」。第四點引的是哪一種簿子？":"第四點開頭寫了出處。日期要和引文對得上。";return}
  if(!src&&!(at("z")&&at("h")&&(at("f")||at("j")))){out.textContent=!at("z")?"先找明確否認離校的那句話。":!at("f")&&!at("j")?(at("c")?"值班簿只有「一男童」。還有誰記下他跟木工的關係？":"有人在校外看見他嗎？"):"「長子」是誰？哪張紙列了家裡兩兄弟的名字？";return}
  if(src)S.source62=S.day;else{S.byStub67=at("j");S.break62=true;if(S.needName63){S.tlDone=true;delete S.needName63;TLPK=[]}}
- delete S[k];save();pencil(5,.1);redraw(id)
+ delete S[k];save();renderMemo();pencil(5,.1);redraw(id)
  };paint()
  });
  if(p.querySelector(".dadw"))bindDad();if($("compare57"))bind57();if($("sound62"))bindVoice58()
+}
+
+// 12/12 行文前。只列欠核的原件和空欄，不批改玩家選的答案。
+function loose74(){
+ const v=S.seen,f=S.form;
+ return [!f.att1&&"日記",!(v.letter&&f.att2)&&"推薦信",!(v.fm&&f.att3)&&"工頭日誌"].filter(Boolean)
+}
+function sameReason74(){
+ const old=S.forms35?.truth;
+ return S.review74&&old?.why&&old.why!=="xl"&&old.why===S.form.why
+}
+function needsReview74(){
+ return !proof62()||!S.voice58||!S.seen.fx||!S.seen.zxs||!S.form.why||loose74().length||!S.form.mail||sameReason74()
+}
+function jump74(k,name){return '<button type="button" data-check74="'+k+'"'+(k==="voice"?' data-go62="sound62"':"")+'>'+name+'</button>'}
+function review74(){
+ const v=S.seen,f=S.form,rows=[],waiting=!v.fm&&!ready60("gt");
+ const row=(words,buttons="")=>rows.push('<div class="mark74"><span>'+words+'</span>'+(buttons?'<nav>'+buttons+'</nav>':'')+'</div>');
+ const again=S.review74&&S.forms35?.truth;
+ if(!v.fx)row("法醫所今早補了一份報告。死因再對一次。",jump74("fx","補充鑑定"));
+ if(!v.zxs)row("先翻正雄的筆錄。他說他一直在哪裡？",jump74("zxs","到案說明"));
+ if(!v.fm){
+  if(waiting){
+   const sent=S.pc.sent.some(x=>x.ag==="lq"&&x.ask==="gt");
+   row(sent?"林區管理處還在調卷。回函到了，再看工頭那一頁。":"工頭的日誌得向林區管理處調。",jump74(sent?"pending":"request",sent?"查收回函":"開公文系統"))
+  }else row(S.byStub67?"會客聯只記出門。回來那筆，還得翻工頭日誌。":"林區管理處的回函到了。十七日那頁，麻煩你過目。",jump74("fm","工頭日誌"))
+ }
+ if(!proof62()&&v.zxs&&(v.fm||S.root67)){
+  const lead=S.needName63?"排行對了，還差一個名字。":tlReady()&&tlOk()?"時刻排好了。哪兩張紙條對不上？":"正雄說沒離校。工寮怎麼記？";
+  row(lead,jump74("route","比對供述")+(tlReady()?jump74("timeline","翻時間表"):""))
+ }
+ if(!S.voice58&&soundReady63()){
+  row(S.read58?"存根翻過了。司機能作證的，是哪一件事？":"喇叭停了以後，送書的司機還聽見什麼？",jump74("voice","核對〇四七"))
+ }
+ if(!proof62()||!S.voice58){
+  const miss=[!proof62()&&"正雄的供述",!S.voice58&&"分校口的聲音"].filter(Boolean);
+  if(!S.voice58&&!soundReady63()||!proof62()&&(!v.zxs||!v.fm&&!S.root67))row(miss.join("、")+"還沒核。核過再請分局複訊。")
+ }else if(!again)row("供述比對表、〇四七存根，都夾好了。");
+ if(!v.letter)row("掛號信還沒拆。裡頭的信要不要附上？",jump74("env","拆掛號信"));
+ if(!f.why&&(v.letter||v.zxs))row("第四欄還空著。老師那天留下來要查什麼？",jump74("why","回第四欄"));
+ else if(sameReason74()&&v.zxs)
+  row("第四欄再對一次。老師說要替正雄查什麼？",jump74("zxs","重讀筆錄")+jump74("why","回第四欄"));
+ const loose=loose74().filter(x=>x==="日記"||(x==="推薦信"?v.letter:v.fm));
+ const print=(!v.letter||f.mail)?"":"推薦信要另寄副本嗎？";
+ if(loose.length||print)row((loose.length?"第五欄的"+loose.join("、")+"還沒勾。":"")+print,jump74(loose.length?"att1":"mail",loose.length?"看附件":"看副本"));
+ if(!rows.length)row("影本齊了。那六個信封，麻煩你一起拿去收發室。");
+ const head=again?"覆核":"用印前";
+ return '<aside class="review74" aria-label="吳科長的便條"><header>十二月十二日　'+head+'<i>國教科　吳</i></header>'+rows.join("")+'</aside>'+
+  '<section class="sealRow74"><button type="button" class="seal" id="seal">用印<br>送出</button></section>'
+}
+// 所有捷徑皆沿用正常閱卷流程。查閱附件不等同核對，不會替玩家勾選。
+function bring74(el,block="start"){
+ requestAnimationFrame(()=>{if(el?.isConnected){el.scrollIntoView({block,inline:"nearest"});if(el.hasAttribute("tabindex")||el.matches("button"))focus72(el)}})
+}
+function pending74(){
+ const v=S.seen;
+ if(v.fm)return;
+ if(ready60("gt")){openAtt("fm","工頭日誌（影本）");return}
+ if(S.pc.sent.some(x=>x.ag==="lq"&&x.ask==="gt")){
+  $("dv").style.display="none";MAILV="in";MSEL=null;PCW="mail";showPC()
+ }else{
+  $("dv").style.display="none";GWtab="out";PCW="gw";showPC()
+ }
+}
+function jumpReview74(k){
+ if(sealing48||S.day!==5)return;
+ const p=$("dvp");
+ if(k==="route"||k==="voice"){
+  openFold("pair62");
+  bring74(p.querySelector(k==="route"?'[data-issue62="route"]':'#sound62'));return
+ }
+ if(k==="timeline"&&tlReady()){
+  openFold("tl");
+  if(S.needName63)bring74($("house63"));else if(tlOk())bring74(p.querySelector(".tlhint"));
+  return
+ }
+ if(k==="zxs"||k==="fx"){openAtt(k,k==="fx"?"骨骼鑑定報告（補充）":"到案說明（摘要）");return}
+ if(k==="env"){openFold("env");return}
+ if(k==="request"||k==="pending"||k==="fm"){pending74();return}
+ const target=p.querySelector('.opt[data-f="'+k+'"]');
+ if(target)bring74(target,"center")
+}
+function bindReview74(p,submit){
+ const stamp=$("seal");
+ if(!stamp)return;
+ const holder=stamp.parentElement;
+ function reset(){
+  holder.querySelector(".ask74")?.remove();stamp.hidden=false
+ }
+ p.querySelectorAll("[data-check74]").forEach(b=>b.onclick=()=>{
+  if(sealing48)return;
+  reset();jumpReview74(b.dataset.check74)
+ });
+ stamp.onclick=()=>{
+  if(sealing48||stamp.hidden)return;
+  if(!needsReview74())return submit();
+  stamp.hidden=true;
+  const msg=!proof62()||!S.voice58?"還沒核完，要先發嗎？":"就照這份函稿發出去嗎？";
+  holder.insertAdjacentHTML("beforeend",'<div class="ask74" role="group" aria-labelledby="prompt74"><p id="prompt74">'+msg+'</p><button type="button" id="confirmSeal74">照稿送出</button><button type="button" id="backSeal74">先不蓋章</button></div>');
+  const yes=$("confirmSeal74"),no=$("backSeal74");
+  yes.onclick=()=>{if(!yes.isConnected||sealing48)return;reset();submit()};
+  no.onclick=()=>{reset();focus72(stamp);bring74(p.querySelector(".review74"),"start")};
+  holder.querySelector(".ask74").onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();no.click()}};
+  rustle(.5);focus72(no);p.scrollTop=p.scrollHeight
+ }
+}
+// 覆核箋只取本次用印的查核狀態。重讀舊案時，以當時保留下來的卷宗為準。
+function coverNote74(){
+ const lines=[];
+ if(!proof62())lines.push("正雄說，天黑前他沒出過校門。<br>麻煩把十七日工寮那筆的時刻、稱謂，跟他的筆錄對一遍。");
+ if(!S.voice58)lines.push("送書那趟，還有個人在分校口。<br>〇四七背面，司機寫他聽見了什麼？");
+ return lines.join("<br><br>")+"<br><br>張"
 }
 
 let sealing48=false;
@@ -2958,7 +3071,7 @@ function docFORM(){if(sealing48)return '<h3>已用印，公文送出中…</h3>'
  if(S.seen.letter)h+='六、副本：<br>　　'+chk("mail","推薦信影本另寄修繕案捐贈人六名")+'<br>';
  h+=status62();
  h+='<div class="rm">承辦人　　　　　科長　　　　　處長</div>';
- if(S.day>=5&&S.form.date&&S.form.killer&&causeOpts().some(x=>x[0]===S.form.cause))h+='<div style="margin-top:8px;transform:rotate(-1.5deg);display:inline-block;background:#fbf3a6;padding:6px 14px;font-size:14px;box-shadow:1px 2px 4px rgba(0,0,0,.25)">吳：'+(!S.seen.fx?'信箱裡有補充鑑定，先核死因。<br>':!S.seen.zxs?'先看分局傳來的到案說明。<br>':!proof62()?(tlReady()?'供述未核。可用核對夾或時間表。<br>':'供述未核。打開卷證核對夾，比對十七日的口供。<br>'):!S.voice58?(soundReady63()?'分校口的聲音還沒核。點「核對〇四七」。<br>':'先查閱工頭日誌，再核分校口的聲音。<br>'):'比對表和〇四七已夾好。第五欄附件另勾。<br>')+(!proof62()||!S.voice58?'供述和聲音都核過，才能請分局複訊。<br>':'')+(!S.form.why?'第四欄還空著。<br>':'')+'用了印就收不回來。</div><div class="seal" id="seal">用印<br>送出</div>';return h}
+ if(canSeal74())h+=review74();return h}
 /* ---------- 第五天：十七日時間表 ---------- */
 const DAD_CHIPS=[["p", "春田（十一月十五日）", "姊姊ㄎㄨ了。她說ㄅㄨˊ要去山那邊。晚上爸爸ㄔㄨ去了。"], ["v", "家訪紀錄簿（十一月十五日）", "許家。家長同意，下週帶她下山。費用由本人負擔。"], ["y", "正雄（十一月十六日）", "今天幫老帀搬作業。看到老帀的簿子。下禮拜。"], ["q", "許添財筆錄（附記）", "曾進財稱，許某十五日晚亦曾來，稍坐即回。"], ["u", "春梅（十一月十五日）", "爸爸說下禮拜我就要走了我問去哪裡爸爸不說"], ["x", "工頭日誌（十六日）", "陰。鋸木三車。陳火土腳扭傷，休。"]];let DADPK=[];
 function dadHTML(){let h='<div class="dadw">';
@@ -3031,10 +3144,10 @@ function docTL(){if(!S.tl||S.tl.length!==7)S.tl=[null,null,null,null,null,null,n
  o.forEach((k,i)=>{const c=k&&TL_CHIPS.find(x=>x[0]===k);h+='<div class="tls" data-i="'+i+'"><span class="tln">'+(i+1)+'</span>'+(swap&&i?'<button class="swap45" data-up="'+i+'" aria-label="第'+(i+1)+'張與上一張交換">↑</button>':'')+(c?'<div class="tlc in'+((TLPK.includes(k)||S.needName63&&(k==="b"||k==="c"))?' pk':'')+'" data-k="'+k+'"><small>'+c[1]+'</small>'+c[2]+'</div>':'')+'</div>'});
  h+='</div><div class="tlpool">'+TL_CHIPS.filter(c=>!o.includes(c[0])).map(c=>'<div class="tlc'+(TLSEL===c[0]?' pk':'')+'" data-k="'+c[0]+'"><small>'+c[1]+'</small>'+c[2]+'</div>').join('')+'</div></div>';
  if(!S.tlDone&&S.needName63&&tlOk())h+='<div class="house63" id="house63">'+docHJ()+'<p>工頭寫的「長子」是誰？選出要和正雄的說法比對的名字。</p><button class="tab62" data-name63="zy">邱正義</button><button class="tab62" data-name63="zx">邱正雄</button><span role="status"></span></div>';
- else if(S.tlDone)h+='<div class="tldone">'+TH(''+(S.check60&&S.check60<5?'第'+S.check60+'天要查的男童，工頭寫的是「長子」。<br>陳火土記下兩次出門，只有頭一趟寫了男童。':'正雄說沒離開學校。工頭寫四點二十分來的是邱家長子。戶籍謄本上，長子叫邱正雄。')+'<br>兩個人一起離開工寮。回去的有幾個？','#333')+'</div><section id=compare57>'+compare57()+'</section>'+dadHTML();
+ else if(S.tlDone)h+='<div class="tldone">'+TH(''+(S.check60&&S.check60<5?'第'+S.check60+'天要查的男童，工頭寫的是「長子」。<br>陳火土記下兩次出門，只有頭一趟寫了男童。':'正雄說沒離開學校。工頭寫四點二十分來的是邱家長子。戶籍謄本上，長子叫邱正雄。')+'<br>兩個人一起離開工寮。回去的有幾個？','#333')+'</div><div class="nav62">'+ref62("form","回函稿")+(soundReady63()&&!S.voice58?ref62("sound62","核對〇四七"):"")+'</div><section id=compare57>'+compare57()+'</section>'+dadHTML();
  else if(ord)h+='<div class="tlq">順序排好了。<br>這七張裡，有兩張不可能同時為真。點出那兩張。'+(S.pairMiss?' <br>再比一次。同一個人能在那段時間裡，同時待在兩個地方嗎？':'')+'</div>';
  else h+='<div class="maphint">'+(o.every(Boolean)?'七張都在了。'+(o[0]!=="g"?"先看工頭日誌，有一則是前一天的。":o.indexOf("a")>o.indexOf("b")||o.indexOf("b")>o.indexOf("c")?"試著從正雄離開教室那一刻往回想。":"把有時刻的記錄對一遍，再看天黑前後。")+'':'已放 '+o.filter(Boolean).length+'／7　點一下已放好的紙條可取回。')+(S.tlH&&S.tlH.length?'　<button id="undoTL">復原上一步</button>':'')+'</div>';return h}
-function bindTL(){const p=$("dvp");if(S.tlDone){bindDad();bind57();return}const re=()=>{const y=p.scrollTop;p.innerHTML=docTL();bindTL();p.scrollTop=y};
+function bindTL(){const p=$("dvp");if(S.tlDone){bindDad();bind57();links62(p);return}const re=()=>{const y=p.scrollTop;p.innerHTML=docTL();bindTL();p.scrollTop=y};
  const finish63=()=>{delete S.needName63;S.seen.hj=true;S.tlDone=true;delete S.tlH;delete S.lastTL;TLPK=[];save();renderMemo();pencil(8,.2);setTimeout(()=>organ(MOTIF.slice(0,5),0),400);re();setTimeout(()=>{const d=$("dvp").querySelector(".tldone");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"})},300);};
  if($("house63")){
   const house=$("house63");
@@ -3084,22 +3197,22 @@ function bindDoc(id){const p=$("dvp");
  }
  if(["dm","cf0","hj","bl","dk"].includes(id)&&S.day>=2){p.insertAdjacentHTML("beforeend",'<div class="nav62">'+ref62("pair62","放回卷證核對夾")+'</div>');links62(p)}
  if(id==="bl"&&S.day>=4)bindTea68(p);
- if(id==="form")links62(p);
+ if(id==="form"){links62(p);controls72(p,".opt");p.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed",String(x.classList.contains("on"))))}
 if(id==="zy"){p.insertAdjacentHTML("beforeend",'<div class="nav62">'+linkRelay71()+'</div>');links62(p);bindLoose58(p);bindTicket60(p);if(S.day>=3){p.insertAdjacentHTML("afterbegin",'<div class="nav62">'+link66()+'</div>');links62(p)}}
  if(id==="map")bindMap();if(id==="tl")bindTL();if(id==="xc")bindXC();
  if(id==="jf")p.querySelectorAll(".pin").forEach(e=>e.onclick=ev=>{ev.stopPropagation();addPin(e.dataset.p);e.outerHTML=pinIcon(e.dataset.p,"#b8261c",true)});
  if(id==="dy"){p.querySelectorAll(".ar").forEach(e=>e.onclick=()=>{const a=e.dataset.a;if(S.req.includes(a))return;PICK=PICK.includes(a)?PICK.filter(x=>x!==a):[...PICK,a];pencil(2,.1);p.innerHTML=docDY();bindDoc("dy")});
   const s=$("dysend");if(s)s.onclick=()=>{S.req.push(...PICK);const got=[...PICK];PICK=[];save();thud();p.innerHTML=docDY();bindDoc("dy");setTimeout(()=>arrive(got),14000)}}
  if(id==="env"){$("ecL").onclick=()=>{S.seen.letter=true;save();openDoc(LETTER+(S.seat60?'<section class="slip60"><small>夾在信後　／　調度簿第六號</small><p>十一月二十日下山，預留兩位。<br>廿二日回程，留底寫一位，背面補成兩位。<br>兩趟的實搭欄都空著。</p><span class="ink58">「'+E.find(e=>e.k==="cm"&&e.d[0]===11&&e.d[1]===2).t+'」<br>許春梅　十一月二日</span></section>':""),"letter");if(S.day>=5){p.insertAdjacentHTML("beforeend",'<div class="nav62">'+ref62("form","回函稿")+'</div>');links62(p)}};$("ecS").onclick=()=>{S.seen.slip=true;save();openDoc('<div class="slip">'+SLIP+'</div>',"slipdoc")}}
- if(id==="form"){p.querySelectorAll(".opt").forEach(e=>e.onclick=()=>{if(sealing48)return;const f=e.dataset.f;if(f==="date")S.form.date=+e.dataset.v;else if(f==="killer"||f==="cause"||f==="why")S.form[f]=e.dataset.v;else S.form[f]=!S.form[f];save();pencil(3,.08);const y=p.scrollTop;p.innerHTML=docFORM();bindDoc("form");p.scrollTop=y;renderMemo()});
-  const s=$("seal");if(s)s.onclick=()=>{if(sealing48)return;sealing48=true;
+ if(id==="form"){p.querySelectorAll(".opt").forEach(e=>e.onclick=()=>{if(sealing48)return;const f=e.dataset.f;if(f==="date")S.form.date=+e.dataset.v;else if(f==="killer"||f==="cause"||f==="why")S.form[f]=e.dataset.v;else S.form[f]=!S.form[f];save();pencil(3,.08);const y=p.scrollTop,keep=document.activeElement===e;const at=Array.from(p.querySelectorAll(".opt")).indexOf(e);p.innerHTML=docFORM();bindDoc("form");p.scrollTop=y;if(keep)focus72(p.querySelectorAll(".opt")[at]);renderMemo()});
+  const s=$("seal");if(s)bindReview74(p,()=>{if(sealing48||!s.isConnected)return;sealing48=true;
  const submitted={...S.form};
- p.querySelectorAll("[data-go62]").forEach(x=>x.disabled=true);
+ p.querySelectorAll("[data-go62],[data-check74]").forEach(x=>x.disabled=true);
  if(!S.seen.letter&&!S.seen.zxs)delete submitted.why;
  if(!S.seen.letter){delete submitted.att2;delete submitted.mail}
  if(!S.seen.fm)delete submitted.att3;
  p.querySelectorAll(".opt").forEach(el=>{el.onclick=null;el.style.cursor="default"});
- s.onclick=null;thud();s.outerHTML=readTrue72()?'<div class="sealed">許春田<br><small>承辦人章</small></div>':'<div class="sealed blot"><i></i><small>承辦人章</small></div>';p.scrollTop=p.scrollHeight;setTimeout(()=>{$("dv").style.display="none";setTimeout(()=>{S.form=submitted;sealing48=false;finale()},600)},4200)}}}
+ s.onclick=null;thud();s.outerHTML=readTrue72()?'<div class="sealed">許春田<br><small>承辦人章</small></div>':'<div class="sealed blot"><i></i><small>承辦人章</small></div>';p.scrollTop=p.scrollHeight;setTimeout(()=>{$("dv").style.display="none";setTimeout(()=>{S.form=submitted;delete S.review74;sealing48=false;finale()},600)},4200)})}}
 function arrive(list){list.forEach(a=>{if(!S.got.includes(a))S.got.push(a)});save();if(S.day>=2&&!S.ended){
  if(list.includes("m62")&&$("dvp").dataset.doc==="audit64"&&$("dvp").querySelector(".file64")){
   $("dvp").innerHTML=foldAudit64();bindAudit64($("dvp"))
@@ -3184,15 +3297,15 @@ function renderCalMini(){const m=$("calmini");if(!m)return;m.innerHTML='<div cla
 /* ---------- 每一天 ---------- */
 const DAYS={2:["第二天","十二月九日　星期二　陰"],3:["第三天","十二月十日　星期三　雨"],4:["第四天","十二月十一日　星期四　陰"],5:["第五天","十二月十二日　星期五　晴"]};
 const NOTES={2:"承辦您好：<br><br>剩下的都分開了。掃描檔放回原處，點名簿也補上了。<br><br>我把燈挪到旁邊，才看見十七日那幾張留著鉛筆壓痕。換了個角度重掃，你在看圖程式裡拿加亮筆刷在紙上來回塗，應該就看得見字。<br><br>那對姊弟那天上哪兒去了？或是，誰也聽見了車聲？先挑兩本對一對就好。<br>查去處有略圖。要查舊卷第四點引的哪份材料，翻「卷證核對夾」。其餘的明天還能看。<div class='sig'>修復室　林</div>",
- 3:"承辦您好：<br><br>家訪紀錄簿找到了，裝在另一個牛皮紙袋裡。箱底那張升學調查表也掃好了，名冊請從「升學追查單」調。<br><br>我把許家孩子的日記跟家訪紀錄擺在一起。奇怪，怎麼日記裡多了幾趟？麻煩在行事曆上把兩邊的日期排一排，十一月十五日那次也算進去。<br><br>十一月十七日下午那班車，乘客那本查不到。我另附了「上行車對時紙」。<br>還有張轉抄。溫老師的名字旁邊寫著 17:08，麻煩查一下林道報話簿。<br>另外，今年施工前一天，是誰打電話請工務處掀地板的？兩張回電單都只寫邱先生。<br>工寮若先傳了值班簿，也能從封底查那天領的東西。<br>這幾件先回我一件就好。<div class='sig'>本校教務處　陳</div>",get 4(){return "教育處承辦：<br>邱家說，正雄的姊姊秀蓮從 1973 年離家後就沒回去過。家裡當年沒報案。這件我們另案查。<br><br>邱家的戶籍謄本和許添財當年的筆錄都附上了。茶行送來的副聯夾在筆錄後面。<br><br>秀蓮當年遷進哪一戶？請查了謄本，填協查單回傳。要是先看了正雄的筆錄，也可以替我擬一問。今天回一件就好。"+(S.school64===3?"也可先覆核學校的退件。":"")+"<br>工寮那邊記得發函。<div class='sig'>北嶺分局　刑事組</div>"},5:"承辦：<br><br>函稿今天要出去。用印前，我想再問兩句。<br><br>正雄說他一直待在那裡。那段時間，有人見過他嗎？<br>喇叭停了以後，那一聲還有誰聽見？<br><br>頭一件，排時間表或直接比原件都行。第二件，翻〇四七存根。<br>刑事組今早會轉寄法醫所的補充報告，記得收。<div class='sig'>吳</div>"};
+ 3:"承辦您好：<br><br>家訪紀錄簿找到了，裝在另一個牛皮紙袋裡。箱底那張升學調查表也掃好了，名冊請從「升學追查單」調。<br><br>我把許家孩子的日記跟家訪紀錄擺在一起。奇怪，怎麼日記裡多了幾趟？麻煩在行事曆上把兩邊的日期排一排，十一月十五日那次也算進去。<br><br>十一月十七日下午那班車，乘客那本查不到。我另附了「上行車對時紙」。<br>還有張轉抄。溫老師的名字旁邊寫著 17:08，麻煩查一下林道報話簿。<br>另外，今年施工前一天，是誰打電話請工務處掀地板的？兩張回電單都只寫邱先生。<br>工寮若先傳了值班簿，也能從封底查那天領的東西。<br>這幾件先回我一件就好。<div class='sig'>本校教務處　陳</div>",get 4(){return "教育處承辦：<br>邱家說，正雄的姊姊秀蓮從 1973 年離家後就沒回去過。家裡當年沒報案。這件我們另案查。<br><br>邱家的戶籍謄本和許添財當年的筆錄都附上了。茶行送來的副聯夾在筆錄後面。<br><br>秀蓮當年遷進哪一戶？請查了謄本，填協查單回傳。要是先看了正雄的筆錄，也可以替我擬一問。今天回一件就好。"+(S.school64===3?"也可先覆核學校的退件。":"")+"<br>工寮那邊記得發函。<div class='sig'>北嶺分局　刑事組</div>"},5:"承辦：<br><br>函稿今天要出去。用印前，我想再問兩句。<br><br>正雄說他一直待在那裡。那段時間，有人見過他嗎？<br>喇叭停了以後，那一聲還有誰聽見？<br><br>頭一件，排時間表或直接比原件都行。第二件，翻〇四七存根，看看司機能證實哪一句。<br>刑事組今早會轉寄法醫所的補充報告，記得收。<div class='sig'>吳</div>"};
 function statusDay71(){return ready3_64()?(S.seen.zxs?"筆錄已讀，可以先下班。":"核過了，看看信箱。"):wrongPin71()?"回行事曆核人名，或另查一件。":"先查一件。"}
 function deskSlip64(d){
- const short=[null,null,["修復室　林","十七日的字擦掉了。先查一對。","聽到車聲的兩個，或沒來的兩個。"],["本校教務處　陳","家訪、升學、車班、報話、修繕。",statusDay71()],["刑事組　張",S.fax63===3?"我把簽結稿抽下來了。回信請查收。":"替我擬一問，或先查秀蓮的戶籍。",got66()?"總務回信了，夾條在存根背面。":S.school64===3?"學校的退件也到了。":"工寮那邊，記得發函。"],["國教科　吳","用印之前，供述和那一聲都要核。","時間表和卷證核對夾，挑一份就好。"]][d];
+ const short=[null,null,["修復室　林","十七日的字擦掉了。先查一對。","聽到車聲的兩個，或沒來的兩個。"],["本校教務處　陳","家訪、升學、車班、報話、修繕。",statusDay71()],["刑事組　張",S.fax63===3?"我把簽結稿抽下來了。回信請查收。":"替我擬一問，或先查秀蓮的戶籍。",got66()?"總務回信了，夾條在存根背面。":S.school64===3?"學校的退件也到了。":"工寮那邊，記得發函。"],["國教科　吳","供述、分校口的聲音，記得核。","供述挑一種核法，存根另看。"]][d];
  return '<div class="slipHead64">'+short[0]+'<span>看全文　›</span></div><div class="slipTxt64">'+short[1]+'<br>'+short[2]+'</div>'
 }
 function readSlip64(){
  const d=S.day;
- const items={2:[["dm","點名簿"],["map","略圖"],["pair62","卷證核對夾"]],3:[["jf","家訪紀錄簿"],["audit64","升學追查單"],["cab66","上行車對時紙"],["relay71","林道報話簿"],["lift68","修繕來電"],...(ready60("gt")?[["@shift60","庫房值班簿"]]:[]),["pair62","卷證核對夾"]],4:[["ask65",plan65()?"複訊提綱":"先擬一問"],["xc","協查單"],["hj","戶籍謄本"],["bl","許家筆錄・夾頁"],...(S.seen.shift60?[["@shift60","庫房值班簿"]]:[]),["pair62","卷證核對夾"],...(branch64()?[["audit64","升學退件"]]:[]),["cg","出工簿"]],5:[...(plan65()?[["ask65","查閱複訊提綱"]]:[]),["form","回函稿"],["pair62","卷證核對夾"],...(tlReady()?[["tl","排時間表"]]:[]),["env","掛號信"]]};
+ const items={2:[["dm","點名簿"],["map","略圖"],["pair62","卷證核對夾"]],3:[["jf","家訪紀錄簿"],["audit64","升學追查單"],["cab66","上行車對時紙"],["relay71","林道報話簿"],["lift68","修繕來電"],...(ready60("gt")?[["@shift60","庫房值班簿"]]:[]),["pair62","卷證核對夾"]],4:[["ask65",plan65()?"複訊提綱":"先擬一問"],["xc","協查單"],["hj","戶籍謄本"],["bl","許家筆錄・夾頁"],...(S.seen.shift60?[["@shift60","庫房值班簿"]]:[]),["pair62","卷證核對夾"],...(branch64()?[["audit64","升學退件"]]:[]),["cg","出工簿"]],5:[...(plan65()?[["ask65","查閱複訊提綱"]]:[]),["form","回函稿"],["pair62","卷證核對夾"],...(soundReady63()?[["sound62",S.voice58?"重看〇四七":"核對〇四七"]]:[]),...(tlReady()?[["tl","排時間表"]]:[]),["env","掛號信"]]};
  if(d>=4&&S.dispatch71)items[d].unshift(["relay71",readyRelay71()?"報話底單":"林道報話簿"]);
  const more=d===3&&S.hint3?"<div class='ps'>又：日曆上的斜線表示老師人在山下。</div>":"";
  openDoc('<div class="notezoom">'+NOTES[d]+more+'</div><div class="nav62">'+items[d].map(x=>ref62(...x)).join("")+'</div>');
@@ -3292,8 +3405,8 @@ function endDocs(e){const P=(t,b,c)=>'<div class="edoc paper'+(c?" "+c:"")+'"><h
  "<br>問：你還聽見什麼？<br>答：裡頭說兩個。說到了還要問過才算。<br>問：問誰？<br>答：我以為是我姊。<br>　　我坐在那裡想，星期三我姊要回來了。","relayEnd71")]:[];
  const aid69=S.band69?[P("邱正雄　補問　／　公字九號","十二月二十二日　同日續問<br><br>問：你跑去工寮，路上有沒有跌倒？<br>答：有。在水溝那裡。<br>問：傷在哪裡？<br>答：右邊膝蓋。那條褲子才剛補過。<br><br>（提示第三工班耗用簿。）<br><br>問：誰幫你包的？<br>答：我爸。他從教室出來，就在我前面蹲下來。<br>　　他說，阿雄，會痛要講。<br>　　我說痛。他就鬆了一點。<br><br>問：他說老師是你推死的，是在這之前，還是之後？<br>答：他手指還墊在紗布底下。","aid69")]:[];
  const extra68=S.calls68?[P("邱正雄　補問　／　修繕案","十二月二十二日　同日續問<br><br>問：十月三十日，叫他們一塊也別掀的，是你嗎？<br>答：我弟。<br>問：十一月十七日，請他們掀開的呢？<br>答：我。我怕他聽反了，還問他黑板在哪一頭。<br>問：三月上報的那句，地板不要換，是你的話吧？<br>答：是。<br>問：什麼時候改的主意？<br><br>（邱先生指著去年的拆除公告。）<br><br>答：我去問過。木頭、磚頭，連底下的土，一車載走。<br>　　我問，要怎樣才肯一塊一塊拿起來？<br>　　他們說，那就要用修的。","extra68")]:[];
- const wu='<div class="edoc memoend"><div class="mm">'+(S.form.why==="xl"?(S.form.att1&&S.form.att2&&S.form.att3?(!f.mail?'邱先生來拿收據。<br>看見桌上那封信，<br>問能不能印一份。<br><br>「不要打字的。<br>我要老師寫的那張。」<br>　　　　　　吳':'吳：<br>副本都寄到了。<br>卷宗上那兩處，<br>麻煩再核一次。'):'吳：<br>第四欄提的事，<br>附件還缺幾頁。<br>再對一次清單。'):'吳：<br>老師要查的往事，<br>第四欄寫<br>「'+({none:"不詳",acc:"功課和日記",money:"家裡欠學校的錢",cm:"許春梅下山讀書的事",tr:"老師自己要調職的事"}[S.form.why]||"不詳")+'」。<br>正雄的筆錄，<br>不是這樣說的。')+'</div></div>';
- if(e==="truth"&&(!proof62()||!S.voice58))return[pol("溫師最後到校日為十一月十七日。死因研判為扼頸窒息，頭傷非直接死因。邱阿土已歿，現有資料尚無法釐清溫師倒地後的經過。"),...extraDad63,P("刑事組　覆核箋",!proof62()?"正雄說天黑前沒離開學校。<br><br>十七日工寮那一筆，請圈出時間和稱謂，連同到案說明一起送來。<br><br>張":"工寮的紀錄跟正雄的說法對不上。<br>他說在學校後面聽見有人叫他。<br><br>還有誰聽見了？<br>麻煩找那包沒送成的書。<br><br>張","copy"),P("修繕工程　竣工報告","2009年三月<br>依原設計完工。<br>門口銅牌："+plaque(DONORS.join("　")+"　敬立")+"<br>竣工典禮簽到簿　邱正雄欄空白。")];
+ const wu='<div class="edoc memoend"><div class="mm">'+(S.form.why==="xl"?(S.form.att1&&S.form.att2&&S.form.att3?(!f.mail?'邱先生來拿收據。<br>看見桌上那封信，<br>問能不能印一份。<br><br>「不要打字的。<br>我要老師寫的那張。」<br>　　　　　　吳':'吳：<br>副本都寄到了。<br>卷宗上那兩處，<br>麻煩再核一次。'):'吳：<br>第四欄提的事，<br>還缺'+[!f.att1?"日記":"",!f.att2?"推薦信":"",!f.att3?"工頭日誌":""].filter(Boolean).join("、")+'。<br>再對一次清單。'):'吳：<br>老師要查的往事，<br>第四欄寫<br>「'+({none:"不詳",acc:"功課和日記",money:"家裡欠學校的錢",cm:"許春梅下山讀書的事",tr:"老師自己要調職的事"}[S.form.why]||"不詳")+'」。<br>正雄的筆錄，<br>不是這樣說的。')+'</div></div>';
+ if(e==="truth"&&(!proof62()||!S.voice58))return[pol("溫師最後到校日為十一月十七日。死因研判為扼頸窒息，頭傷非直接死因。邱阿土已歿，現有資料尚無法釐清溫師倒地後的經過。"),...extraDad63,P("刑事組　覆核箋",coverNote74(),"copy"),P("修繕工程　竣工報告","2009年三月<br>依原設計完工。<br>門口銅牌："+plaque(DONORS.join("　")+"　敬立")+"<br>竣工典禮簽到簿　邱正雄欄空白。")];
  if(e==="truth")return[pol("溫師最後到校日為十一月十七日。依補充鑑定，死因研判為扼頸窒息。邱正雄承認曾推倒溫師，惟頭部外傷非直接死因。綜合其補充陳述及查訪結果，研判邱阿土涉嫌行兇。邱某已於1997年死亡。參與搬移遺體之邱正雄等五名學童，當時均未滿十四歲，不另處理。"),zx2,...relay,...aid69,...extra68,...extraDad63,P("修繕工程　竣工報告","2009年三月<br>依原設計完工。<br>門口銅牌："+plaque(DONORS.join("　")+"　敬立")+"<br>竣工典禮簽到簿　邱正雄欄空白。"),wu];
  const ctp=E.find(x=>x.k==="ct"&&x.d[0]===11&&x.d[1]===16);
  const pair=P("十一月十六日　／　十二月八日",'<div class="pair"><div class="pp"><div class="mini">'+pageHTML(ctp)+'</div></div><div class="pm"><div class="mm">'+MEMO[1]+'</div></div></div><div class="caption70"><span>1978 年　／　二年級日記</span><span>2008 年　／　螢幕邊的便條</span></div>',"twin70");
@@ -3775,7 +3888,9 @@ function playTape(){
  tape.play().catch(e=>{if(req!==tapeRequest70)return;if(e.name!=="AbortError")tapeErr31="未能播放，請再按一次";sync31()})}
 let fade62,view69;function endMenu(autoTape=false,e=S.ended){$("black").inert=false;view69=e;clearTimeout(fade62);hush(false);tw=0;document.body.classList.remove("pcon");const b=$("black");b.style.setProperty("--endpic","var(--v-end_"+e+")");b.classList.remove("hide");b.style.opacity=1;fade62=setTimeout(()=>{$("tab").style.display="none";$("tab").style.opacity=0},2700);
  $("bt").innerHTML=(e===S.ended?'結局　':'重讀　')+ENDN[e]+'<div class="dsub">已開啟 '+metaE().length+' / 5<div class="endl">'+["diary","mail","acc","truth","true"].map(k=>metaE().includes(k)? '<button class="read35" data-end="'+k+'">'+ENDN[k]+'</button>' :'？？').join('　·　')+'</div><div class="endl endx">'+(e===S.ended?ptLine():'本次用印　'+ENDN[S.ended]+'　·　函稿未更動')+'</div><div class="endl endx">點結局名稱，從第一頁重讀。　'+VER+'</div></div>';$("bt").style.opacity=1;
- $("bs").textContent="回到用印前，修改函稿";$("bs").classList.add("go");$("bs").style.opacity=1;$("bs").onclick=()=>{clearTimeout(fade62);$("tab").style.display="none";$("tab").style.opacity=0;$("bs").classList.remove("go");clrX();if(readTrue72()&&!S.zfin){S.zfin=1;later("北嶺分局刑事組　張","【結局後來信】卷宗歸檔","承辦您好：<br><br>上楓坑的卷宗，今天歸檔了。<br>這一次，附件是完整的。<br><br>謝謝。<div class='sig'>張</div>",20000);later("邱正雄","【結局後來信】（無主旨）","承辦人：<br><br>我是邱正雄。<br>照片掛好了。<br>有點歪。明天再去。<div class='sig'>邱正雄</div>",50000)}park71(null);S.ended=null;delete S.book70;save();b.inert=true;b.style.opacity="";b.classList.add("hide");ac();ambStart();deskDay()};
+ const back74=S.ended==="truth"&&S.day===5;$("bs").textContent=back74?"回到用印前，查看待補事項":"回到用印前，修改函稿";$("bs").classList.add("go");$("bs").style.opacity=1;$("bs").onclick=()=>{clearTimeout(fade62);$("tab").style.display="none";$("tab").style.opacity=0;$("bs").classList.remove("go");clrX();if(readTrue72()&&!S.zfin){S.zfin=1;later("北嶺分局刑事組　張","【結局後來信】卷宗歸檔","承辦您好：<br><br>上楓坑的卷宗，今天歸檔了。<br>這一次，附件是完整的。<br><br>謝謝。<div class='sig'>張</div>",20000);later("邱正雄","【結局後來信】（無主旨）","承辦人：<br><br>我是邱正雄。<br>照片掛好了。<br>有點歪。明天再去。<div class='sig'>邱正雄</div>",50000)}park71(null);if(back74)S.review74=true;S.ended=null;delete S.book70;save();b.inert=true;b.style.opacity="";b.classList.add("hide");ac();ambStart();deskDay();
+ if(back74){$("formobj").click();const p=$("dvp");bring74(p.querySelector(".review74")||p.querySelector(".ref62"))}
+ };
  $("bs2").style.display="block";$("bs2").textContent="從頭開始";$("bs2").style.opacity=1;$("bs2").onclick=twice;extras();dayBtns();
  $("bx").setAttribute("role","group");$("bx").setAttribute("aria-label","彩蛋");const tools=document.createElement("div");tools.setAttribute("role","group");tools.setAttribute("aria-label","重讀與存檔");tools.id="endtools";
  tools.innerHTML='<button>重讀本次結局</button><button>搬存檔</button><button class="pref35b">閱讀與聲音</button>';
@@ -3840,10 +3955,10 @@ function prologue(done){const p=$("pro");p.style.display="flex";let i=0,skip=fal
  let sk=$("proskip");if(sk)sk.remove();if(metaE().length){sk=document.createElement("div");sk.id="proskip";sk.textContent="略過序幕　▸";sk.onclick=ev=>{ev.stopPropagation();sk.remove();end()};p.appendChild(sk)}
  show()}
 /* ---------- 承辦人自己的便條（春田的字） ---------- */
-const MEMO={1:"12/8<br>□ 歸檔或先送兩組<br>□ 函ㄈㄨˋ警局 12/12<br>？老師最後一天　幾號",2:"12/9<br>□ 十七日　核一組<br>□ 略圖或查出處<br>？十七日放學　誰在哪裡<br>□ 下班前關機",3:"12/10<br>□ 家訪、升學、車班或來電<br>□ 選查　舊名冊<br>？戴帽子的人<br>□ 下班前關機",4:"12/11<br>□ 另查　戶籍謄本<br>□ 協查或追問<br>□ 公文　發函<br>？捐錢的六個人　現在在哪<br>□ 下班前關機",5:"12/12<br>□ 法醫　補充<br>□ 十七日　核對供述<br>□ 函覆　用印<br>？中間　誰進去過"};
+const MEMO={1:"12/8<br>□ 歸檔或先送兩組<br>□ 函ㄈㄨˋ警局 12/12<br>？老師最後一天　幾號",2:"12/9<br>□ 十七日　核一組<br>□ 略圖或查出處<br>？十七日放學　誰在哪裡<br>□ 下班前關機",3:"12/10<br>□ 家訪、升學、車班或來電<br>□ 選查　舊名冊<br>？戴帽子的人<br>□ 下班前關機",4:"12/11<br>□ 另查　戶籍謄本<br>□ 協查或追問<br>□ 公文　發函<br>？捐錢的六個人　現在在哪<br>□ 下班前關機",5:"12/12<br>□ 法醫　補充<br>□ 十七日　核對供述<br>□ 分校口　司機聽見什麼<br>□ 函覆　用印<br>？中間　誰進去過"};
 function caseList(d){
  const p=S.pc||{}, all=!!pair64();
- const checks={1:[S.stage>=2,false],2:[all,S.mapDone||S.source62,false],3:[ready3_64(),S.req.length,false],4:[p.xl||S.seen.hj,primary4_64(),p.sent.length>0,false],5:[S.seen.fx,proof62(),S.ended]};
+ const checks={1:[S.stage>=2,false],2:[all,S.mapDone||S.source62,false],3:[ready3_64(),S.req.length,false],4:[p.xl||S.seen.hj,primary4_64(),p.sent.length>0,false],5:[S.seen.fx,proof62(),S.voice58,S.ended]};
  let i=0;return MEMO[d].replace(/□/g,()=>checks[d][i++]?"☑":"□")
 }
 function workStatus(){
@@ -3854,12 +3969,12 @@ function workStatus(){
  if(d===3)return (S.school64?"升學追查已送　":S.dispatch71?"報話已查　":traced66()?"對時紙已核　":calEnough62()?"家訪已核　":S.calls68?"回電單已核　":S.band69?"耗用簿已核　":"從便條選查一件　")+"已調閱 "+S.req.length+" 件　已送達 "+S.got.length+" 件";
  if(d===4)return (primary4_64()?"已查一條線":"協查或追問正雄")+"　已寄出 "+S.pc.sent.length+" 件函詢";
  if(!primary64())return "信箱待查　"+[!S.seen.zxs&&"到案說明",!S.seen.fx&&"法醫補充",!S.seen.fm&&"工頭日誌",!S.rv.sf&&"淑芬十七日的擦痕"].filter(Boolean).join("、");
- return (S.break62?"原件已核對　":"")+(!S.rv.sf?"補看淑芬可排時間表　":"")+"時間紙條 "+(S.tl||[]).filter(Boolean).length+"／7　函稿附件已勾 "+[1,2,3].filter(n=>S.form["att"+n]).length+" 件"
+ return (proof62()?"供述已核":!S.rv.sf?"供述待核，可用卷證核對夾":"時間紙條 "+(S.tl||[]).filter(Boolean).length+"／7")+"　分校口"+(S.voice58?"已核":"待核")+"　函稿附件已勾 "+(3-loose74().length)+" 件"
 }
 function renderMemo(){const m=$("memo");if(!m)return;const d=S.day>=2?S.day:1;const esc=x=>String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));m.innerHTML='<div class="mm">'+caseList(d)+(d===5&&proof62()&&!S.dadDone?'<br>？十五日晚\u3000誰去過崙後':'')+(S.note?'<div class="mynote">'+esc(S.note).replace(/\n/g,"<br>")+'</div>':'')+'</div>';m.style.display="block";const p=$("pcmemo");if(p){p.innerHTML=m.innerHTML;p.style.display="block"}
  if(d===3&&$("note")?.classList.contains("dn")){const slip=$("note").querySelector(".slipTxt64");if(slip){const status=statusDay71();if(slip.dataset.status71!==status){slip.dataset.status71=status;slip.lastChild.textContent=status}}}
  if(d>=2){
- const summary=caseList(d).split("<br>").filter(t=>d!==4||!t.startsWith("？")).map(t=>t.replace("十七日放學　誰在哪裡","誰在哪裡").replace("十七日　核一組","核一組日記").replace("家訪或升學追查","家訪或升學").replace("另查　戶籍謄本","另查戶籍").replace("十七日　核對供述","核對供述").replace("中間　誰進去過","誰進去過"));
+ const summary=caseList(d).split("<br>").filter(t=>d<4||!t.startsWith("？")).map(t=>t.replace("十七日放學　誰在哪裡","誰在哪裡").replace("十七日　核一組","核一組日記").replace("家訪或升學追查","家訪或升學").replace("另查　戶籍謄本","另查戶籍").replace("十七日　核對供述","核對供述").replace("分校口　司機聽見什麼","分校口的聲音").replace("中間　誰進去過","誰進去過"));
  if(S.note)summary[0]+="　✎";m.firstElementChild.innerHTML=summary.join("<br>")
  }
 }
@@ -4457,7 +4572,7 @@ function endSeq(how){if(S.done)return;S.done=true;save();hideOv();$("lv").style.
   say('<div class="hk">七本都寫過字，<br>又都被擦掉了。</div>',7200);
   say('<div class="hk">明天一早，連同其他頁一起送過去。</div><div class="hk sg">──修復室　林</div>',12200);
   setTimeout(()=>{bt.style.opacity=0;setTimeout(()=>{$("tab").style.display="none";S.sh=ORDER.slice();S.onL=[];startDay(2)},2600)},18500)},15500)}
-const VER="v1.73";
+const VER="v1.74";
 function VB(t,blank){return readTrue72()?'<span class="blnk fill">　'+t+'　</span>':'<span class="blnk">'+blank+'</span>'}
 const gate60='<h3>第三工班　庫房值班簿</h3><div class="sub">十一月十七日　雨　／　代班　陳火土</div><table class="tb"><tr><th>時刻</th><th>出入</th><th>記事</th></tr><tr><td>16:24</td><td>出</td><td>木工邱阿土帶一男童。借公字九號。</td></tr><tr><td>17:32</td><td>入</td><td>邱一人。還公字九號，補耗。</td></tr><tr><td>18:05</td><td>出</td><td>邱又出門。領料另記。</td></tr><tr><td>21:00</td><td>入</td><td>邱返。交班。</td></tr></table><div class="rm">本日代班，門房鑰匙已交還。　陳</div>';
 function bandLink69(){
@@ -4539,7 +4654,7 @@ function bindShift60(p){
  S.check60=S.day;save();pencil(3,.1);redraw();p.querySelector(".stubs67")?.scrollIntoView({block:"nearest"})
 })}
 function openAtt(d,name){if(d==="relay71"){openFold("relay71");return}if(d==="ask65"){openFold("ask65");return}if(d==="audit64"){openFold("audit64");return}S.seen[d]=true;S.an=S.an||{};if(name)S.an[d]=name;S.rec=["@"+d].concat((S.rec||[]).filter(x=>x!=="@"+d)).slice(0,5);save();openDoc(d==="bus60"?bus60():d==="shift60"?shift60():d==="dk"?DAIKE:d==="zxs"?ZX_STATEMENT+fax63()+(ready60("gt")?'<p><button class="cross60" data-scan60>並讀　／　庫房值班簿</button></p>':''):d==="fx"?FORENSIC+(plan65()?'<div class="nav62">'+askButton65()+'</div>':""):FOREMAN+'<div class="fmnote">'+FOREMAN_NOTE+'</div>'+(ready60("gt")?'<p><button class="cross60" data-scan60>對照　／　庫房值班簿</button></p>':''),1);
- const p=$("dvp");if(["zxs","fx","fm","dk"].includes(d)&&S.day>=2){p.insertAdjacentHTML("beforeend",'<div class="nav62">'+ref62("pair62","回卷證核對夾")+(d==="fm"&&S.day>=5?ref62("form","回函稿"):"")+'</div>');links62(p)}
+ const p=$("dvp");if(["zxs","fx","fm","dk"].includes(d)&&S.day>=2){p.insertAdjacentHTML("beforeend",'<div class="nav62">'+ref62("pair62","回卷證核對夾")+(d!=="dk"&&S.day>=5?ref62("form","回函稿"):"")+'</div>');links62(p)}
  if(d==="fx")links62(p);if(d==="zxs")bindFax63(p);if(d==="shift60")bindShift60(p);if(d==="bus60")bindBus60(p);const btn=p.querySelector("[data-scan60]");if(btn)btn.onclick=()=>openAtt("shift60","庫房值班簿");$("dvt").textContent=(S.an||{})[d]||"文件檢視";buildFolders()}
 let PTN=0;setInterval(()=>{if(S.ended||document.hidden||$("cover"))return;S.pt=S.pt||{};S.pt[S.day]=(S.pt[S.day]||0)+5;if(++PTN%6===0)save()},5000);
 function hnDay(){const o={};Object.entries(S.hn||{}).forEach(([k,v])=>{const d=+k[0];if(d)o[d]=(o[d]||0)+v});const C=["","一","二","三","四","五"];const L=Object.keys(o).sort().map(d=>"第"+C[d]+"天 "+o[d]+" 次");return L.length?"（"+L.join("、")+"）":""}
@@ -5732,5 +5847,35 @@ body.sm .relay71 .picks71{gap:4px;margin:8px 0}
 body.sm .relay71 .fax71{margin:8px 3px;padding:7px 14px}
 body.sm .relay71 .fax71 div{margin:2px 0;padding-block:4px}
 .pile70 .all70 .drw{height:54px;width:124px;display:block;margin-left:0}.pile70 .all70 .sketch70{display:flex;align-items:center;justify-content:flex-start}
+/* 12/12 同一張便條，桌面與函稿。 */
+#dvp .review74{margin:22px 4px 15px 2px;padding:14px 20px 12px;color:#293544;position:relative;background:#f9edb2 var(--v-memo) center/100% 100%;font:17px/1.55 K_tc,serif;letter-spacing:.018em;box-shadow:0 2px 2px #35251430,2px 5px 10px #44230527;isolation:isolate}
+.review74:before{content:"";position:absolute;top:-10px;left:36%;height:19px;width:24%;background:#e6dfc596;border-inline:1px dashed #c1b69080;transform:rotate(-3deg);box-shadow:0 1px 2px #5641191c}
+.review74 header{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;border-bottom:1px solid #72533054;padding:3px 0 6px;letter-spacing:.065em;color:#684b2b;font-size:.92em}
+.review74 i{font-style:normal;color:#493c28}
+.mark74{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;padding:9px 0;text-align:left}
+.mark74+.mark74{border-top:1px dashed #795a3a4f}
+.mark74>span{flex:1 1 11em;min-width:0;text-wrap:balance}
+.mark74 nav{display:flex;gap:7px;flex-wrap:wrap;margin-inline-start:auto}
+#dvp .review74 button,#dvp .ask74 button{cursor:pointer;font:inherit;letter-spacing:.035em;color:#214562;border:1px solid #516476a8;background:#fffdf388;box-shadow:1px 1px 1px #564e3b28;border-radius:2px;padding:5px 10px;min-height:40px}
+#dvp .review74 button:hover,#dvp .review74 button:focus-visible,#dvp .ask74 button:hover,#dvp .ask74 button:focus-visible{background:#28445a;color:#fffbea}
+#dvp :is(.review74 button,.ask74 button,.opt,#seal):focus-visible{outline:2px solid #264658;outline-offset:3px}
+#dvp .review74,#dvp [data-issue62],#dvp .house63{scroll-margin-block:12px}
+#stage #dvp[data-doc=form] #seal{font-family:K_tc,serif;line-height:1.28}
+#stage #dvp[data-doc=form] #seal[hidden]{display:none}
+#dvp .ask74{font:17px/1.5 K_tc,serif;display:flex;gap:8px 12px;align-items:center;justify-content:space-between;padding:6px 2px 2px;flex-wrap:wrap}
+#dvp .ask74 p{margin:0;width:100%;font-weight:bold;color:#44301f}
+#dvp #confirmSeal74{color:#8c271b;border:1px solid #922c1e;background:#fff5de}
+#dvp #confirmSeal74:is(:hover,:focus-visible){background:#8a3123;color:white}
+body.sm #dvp :is(.review74,.ask74),body.big35 #dvp :is(.review74,.ask74){font-size:20px}
+body.sm #dvp :is(.review74,.ask74) button{min-height:51px;padding:7px 13px}
+body.d5 #pcmemo{width:202px}
+body.d5 #pcmemo .mm{font-size:14px;line-height:1.52}
+#dv2p .sealRow74{display:none}
+#dv2p .review74 button{font:inherit;color:#484438;background:transparent;border:0}
+
+body.d5 #pcmemo .mm{overflow-wrap:anywhere}
+#dvp .review74{color:#243343}
+#stage #dv2p .review74{padding:10px 14px;background:#f9edb2 var(--v-memo) center/100% 100%;position:relative}
+
 </style></body>
 </html>
